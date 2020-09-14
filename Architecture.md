@@ -17,6 +17,8 @@ Analysis data is written to the `mozanalysis` dataset in the `moz-fx-data-experi
 
 All of the tables created via Jetstream are subject to [Shredder](https://github.com/mozilla/bigquery-etl/blob/c48bef314c522c91b65289c0e80c35e357700605/bigquery_etl/shredder/delete.py#L404).
 
+For more information about the table artifacts see [Jetstream on DTMO](https://docs.telemetry.mozilla.org/datasets/jetstream.html).
+
 ## Error Handling
 
 Jetstream logs errors to the console and, optionally, to the `monitoring.logs` BigQuery table. Logging to BigQuery is enabled by default when running Jetstream via Airflow, as it allows for better alerting and monitoring of errors. It is by default disabled for runs triggered via the jetstream-config CI.
