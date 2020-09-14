@@ -9,7 +9,7 @@ Jetstream is [scheduled to run in Airflow](https://github.com/mozilla/telemetry-
 
 Jetstream also fetches custom experiment confis from [jetstream-config](https://github.com/mozilla/jetstream-config) for analysis. When a new custom config gets merged into jetstream-config, the CI will trigger Jetstream to re-run all analyses for the experiment affected by the config. CircleCI will report on the status of the analysis run and link to the Cloud Logging logs.
 
-After writing analyses results to BigQuery, statistics data is exported to GCS as JSON. The JSON data is accessed by the analysis dashboard to display results. 
+After writing analyses results to BigQuery, statistics data is exported to the `mozanalysis` bucket in GCS as JSON. The JSON data is accessed by the analysis dashboard to display results. 
 
 ## BigQuery Artifacts
 
