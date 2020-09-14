@@ -4,12 +4,27 @@ Statistics are defined in code at https://github.com/mozilla/jetstream/blob/main
 
 A Summary represents a combination of a statistic and a metric.
 
-Statistics that Jetstream knows about include:
+You can also specify _pre-treatments_, which perform some filtering or processing function upstream of the statistics.
+
+Supported pretreatments are listed below. Some pretreatments accept parameters, which are listed below the name of the pretreatment.
+
+* `remove_nulls`: Remove rows with null values
+* `remove_indefinites`: Remove rows with null or infinite values
+* `censor_highest_values`: Removes the highest _fraction_ of rows.
+  * `fraction`: Fraction of rows to remove. Defaults to 1 - 1e-5.
+* `log`: Log-transforms the metric column.
+  * `base`: Base of the logarithm. Defaults to 10.0.
+* `zero_fill`: Replace null values with zero.
+
+**Statistics** that Jetstream knows about are listed below. Some statistics accept parameters, which are listed below the name of the statistic.
 
 * `binomial`: Binomial outcome with bootstrapped CIs for differences between branches
-* `bootstrap_mean`: Mean with bootstrapped confidence intervals
+* `bootstrap_mean`: Mean with bootstrapped confidence intervals. Removes the top 0.001% of values by default.
+  * `num_samples`: Number of bootstrap samples to compute. Defaults to 10,000.
+  * `threshold_quantile`: Fraction of samples to retain (discards the top _1-x_ samples).
 * `count`: A count of rows
 * `deciles`: Bootstrapped confidence intervals for differences between branches at deciles
+  * `num_samples`: Number of bootstrap samples to compute. Defaults to 10,000.
 * `empirical_cdf`: A sampled eCDF of each branch's distribution for a metric. Parameters are:
   * `log_space`: Whether the CDF should be sampled at geometric intervals (default: false)
   * `grid_size`: Number of samples (default: 256)
