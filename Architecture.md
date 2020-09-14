@@ -19,3 +19,4 @@ All of the tables created via Jetstream are subject to [Shredder](https://github
 
 ## Error Handling
 
+Jetstream logs errors to the console and, optionally, to the `monitoring.logs` BigQuery table. Logging to BigQuery is enabled by default when running Jetstream via Airflow, as it allows for better alerting and monitoring of errors. It is by default disabled for runs triggered via the jetstream-config CI.
