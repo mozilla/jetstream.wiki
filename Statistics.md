@@ -21,7 +21,7 @@ Supported pretreatments are listed below. Some pretreatments accept parameters, 
 * `binomial`: Binomial outcome with bootstrapped CIs for differences between branches
 * `bootstrap_mean`: Mean with bootstrapped confidence intervals. Removes the top 0.001% of values by default.
   * `num_samples`: Number of bootstrap samples to compute. Defaults to 10,000.
-  * `threshold_quantile`: Fraction of samples to retain (discards the top _1-x_ samples).
+  * `drop_highest`: Fraction of highest samples to drop. Defaults to 1e-4.
 * `count`: A count of rows
 * `deciles`: Bootstrapped confidence intervals for differences between branches at deciles
   * `num_samples`: Number of bootstrap samples to compute. Defaults to 10,000.
