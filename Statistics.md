@@ -26,8 +26,9 @@ Supported pretreatments are listed below. Some pretreatments accept parameters, 
 * `deciles`: Bootstrapped confidence intervals for differences between branches at deciles
   * `num_samples`: Number of bootstrap samples to compute. Defaults to 10,000.
 * `empirical_cdf`: A sampled eCDF of each branch's distribution for a metric. Parameters are:
-  * `log_space`: Whether the CDF should be sampled at geometric intervals (default: false)
+  * `log_space`: Whether the CDF should be sampled at geometric (instead of linear) intervals (default: false)
   * `grid_size`: Number of samples (default: 256)
 * `kernel_density_estimate`: A sampled KDE of each branch's distribution for a metric. Parameters are:
   * `bandwidth`, `adjust`, `kernel`: see https://www.statsmodels.org/stable/generated/statsmodels.nonparametric.kde.KDEUnivariate.fit.html
-  * `gridsize`: Number of samples (default: 256; will be rounded up to a power of 2)
+  * `gridsize`: Number of samples (default: 256)
+  * `log_space`: Whether the KDE should be sampled at geometric (instead of linear) intervals (default: false)
