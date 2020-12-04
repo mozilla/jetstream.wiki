@@ -63,7 +63,7 @@ For debugging or viewing Argo workflows, to connect to Argo dashboard forward po
 gcloud container clusters get-credentials jetstream --zone us-central1-a --project moz-fx-data-experiments && kubectl port-forward --namespace argo $(kubectl get pod --namespace argo --selector='app=argo-server' --output jsonpath='{.items[0].metadata.name}') 8080:2746
 ```
 
-The dashboard can than be accessed via 127.0.0.1:8080 through the web browser.
+The dashboard can than be accessed via [127.0.0.1:8080](127.0.0.1:8080) through the web browser.
 
 
 ### Parallelizing lower-level calculations
